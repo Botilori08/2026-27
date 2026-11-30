@@ -28,6 +28,9 @@ function layout($cim,$leiras,$feladatMegoldas)
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
+          <a class="nav-link" href="?menu=1">Adatbázis létrehozása</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link" href="?menu=2">2.feladat</a>
         </li>
         <li class="nav-item">
@@ -66,10 +69,17 @@ function layout($cim,$leiras,$feladatMegoldas)
     return $content;
 }
 
-function router()
+unction router()
 {
+	echo $_GET["menu"];
     switch($_GET["menu"] ?? 0)
     {
+        case 1:
+			echo $_GET["menu"];
+            $cim = "Adatbázis betöltése";
+            $leiras = "";
+            $feladatMegoldas = betoltes();
+            break;
         case 2:
         default:
             $cim = "2.feladat";
@@ -111,6 +121,11 @@ function router()
     }
 
     return layout($cim,$leiras,$feladatMegoldas);
+}
+
+function betoltes()
+{
+  	return "OK";
 }
 
 
