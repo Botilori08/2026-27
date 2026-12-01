@@ -1,6 +1,13 @@
 <?php
+$config["server"]="localhost";
+$config["username"]="root";
+$config["password"]="";
+$config["dbName"]="legitars";
 
 echo router();
+
+
+
 
 function layout($cim,$leiras,$feladatMegoldas)
 {
@@ -123,9 +130,38 @@ function router()
 
 function betoltes()
 {
-	
+	$sql = "";
 
-  	return "OK";
+	global $config;
+
+    if(file_exists("legitars.sql"))
+	{
+		$sql = file_get_contents("legitars.sql");
+
+
+		$conn = new mysqli($config["server"],$config["username"],$config["password"]);
+
+		if ($conn->connect_error) {
+  			die("Hiba!: " . $conn->connect_error);
+		}
+
+
+		if($conn->multi_query($sql) === TRUE)
+		{
+			return "Az adatbázis sikeresen létrejött!";
+			$conn->close();
+		}
+		else
+		{
+			return "Hiba az adatbázis létrehozásakor!";
+			$conn->close();
+		};
+
+	}
+	else
+	{
+		return "Az adatbázis fájl nem létezik!";
+	}
 }
 
 function feladat2()
