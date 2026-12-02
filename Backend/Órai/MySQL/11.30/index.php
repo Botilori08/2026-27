@@ -26,46 +26,46 @@ function layout($cim,$leiras,$feladatMegoldas)
         <header class="row bg-dark text-white">
             <h1>SQL érettségi feladat</h1>
         </header>
-<div class="row">
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=1">Adatbázis betöltése</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=2">2.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=3">3.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=4">4.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=5">5.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=6">6.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=7">7.feladat</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?menu=8">8.feladat</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light row">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=1">Adatbázis betöltése</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=2">2.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=3">3.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=4">4.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=5">5.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=6">6.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="?menu=7">7.feladat</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Légitársaság.pdf" target="Feladatlap">Feladatlap</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
         <main class="row">
             <h2 class="col-12 mb-2">'.$cim.'</h2>
             <pre class="col-12">'.$leiras.'</pre>
             <article class="col-12">'.$feladatMegoldas.'</article>
+			
         </main>
         <footer class="row bg-dark text-white">
             Boti Lóránt &copy; 2026.11.04.
@@ -75,6 +75,7 @@ function layout($cim,$leiras,$feladatMegoldas)
 </html>';
     return $content;
 }
+
 
 function router()
 {
@@ -88,7 +89,8 @@ function router()
         case 2:
         default:
             $cim = "2.feladat";
-            $leiras = "";
+            $leiras = "Sorolja fel lekérdezés segítségével ábécérendben azokat a városokat, amelyekből közvetlen
+járattal lehet Budapestre utazni!";
             $feladatMegoldas = feladat2();
             break;
         case 3:
@@ -166,6 +168,39 @@ function betoltes()
 
 function feladat2()
 {
+    global $config;
+
+    $conn = new mysqli($config["server"],$config["username"],$config["password"],$config["dbName"]);
+    $content = "";
+
+    $sql = 'SELECT honnan FROM utvonal WHERE hova ="Budapest" ORDER BY 1';
+
+    $result = $conn->query($sql);
+
+    if ($result->num_rows > 0) 
+    {
+        $content .= "<table class='table table-striped'>";
+        $content .= "<thead>";
+        $content .= "<tr><th>Indulás helye</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+        while($row = $result->fetch_row()) 
+        {
+            foreach($row as $data)
+            {
+                $content .= "<tr>";
+                $content .= "<td>$data</td>";
+                $content .= "</tr>";
+            }
+        }
+
+        return $content;
+    } 
+    else 
+    {
+        $content .= "0 results";
+        return $content;
+    }
 
 }
 
