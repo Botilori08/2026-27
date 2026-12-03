@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</head>
+<body onload="letrehoz()">
+    <div class="container">
+        <header class="row">
+            <div class="col-3 text-uppercase bg-primary text-white text-center fw-bold p-3 border border-white">Logó</div>
+            <div class="col-6 text-uppercase bg-white text-center fw-bold p-3 border border-white">
+                <input type="text" class="form-control">
+            </div>
+            <div class="col-3 bg-warning text-uppercase text-center fw-bold p-3 border border-white">Kosár</div>
+        </header>
+        <nav class="row bg-dark text-white text-uppercase fw-bold p-3 text-center border border-white"><div class="col-12">Navigáció</div></nav>
+        <main class="row">
+            <div class="col-3 d-flex flex-column">
+                <div class="row">
+                    <div class="col-12 bg-secondary text-white text-center text-uppercase p-5 fw-bold border border-white">kategóriák</div>
+                </div>
+                <div class="row flex-grow-1">
+                    <div class="col-12 bg-info text-center p-5 border border-white">
+                        <label for="userSzam">Userek száma:</label>
+                        <input type="number" id="userSzam" class="form-control">
+                        <fieldset>
+                            <legend>Nem:</legend>
+                            <label>
+                                Férfi <input type="radio" name="gender" value="male" class="form-check-input">
+                            </label>
+                            <label>
+                                Nő <input type="radio" name="gender" value="female" class="form-check-input">
+                            </label>
+                            
+                        </fieldset>
+                        <button onclick="" class="btn btn-primary">Lekérés</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 bg-danger text-white text-center text-uppercase p-5 fw-bold border border-white">akció</div>
+                </div>
+            </div>
+            <div class="col-9">
+                <div class="row">
+                    <div class="col-8 fw-bold text-center text-uppercase p-3 border border-white">Találatok száma</div>
+                    <div class="col-4 fw-bold text-center text-uppercase bg-info p-3 border border-white">rendezés</div>
+                </div>
+                <div class="row" id="userek">
+                </div>
+                <div class="row">
+                    <div class="col-12 fw-bold text-center text-uppercase p-3 bg-secondary text-white border border-white">Lapozó</div>
+                </div>
+            </div>
+        </main>
+        <footer class="row">
+            <div class="col-3 bg-dark text-white text-uppercase fw-bold p-4 text-center border border-white">kapcsolat</div>
+            <div class="col-3 bg-dark text-white text-uppercase fw-bold p-4 text-center border border-white">szállítás</div>
+            <div class="col-3 bg-dark text-white text-uppercase fw-bold p-4 text-center border border-white">fizetés</div>
+            <div class="col-3 bg-dark text-white text-uppercase fw-bold p-4 text-center border border-white">kövess minket</div>
+        </footer>
+    </div>
+</body>
+
+<script>
+
+
+    function letrehoz()
+    {
+        let userek = document.getElementById("userek");
+
+        let userAdatok = [];
+
+        fetch("https://randomuser.me/api/?results=6")
+        .then(x => x.json())
+        .then(y =>
+            {
+                userAdatok = y.results;
+                console.log(userAdatok);
+
+                userAdatok.forEach(e=>
+                {
+                userek.innerHTML += `<div class="col-4">
+                        <div class="row">
+                            <div class="col-12 fw-bold text-center text-uppercase border border-white"><img src="`+e.picture.large+`" class="rounded-5"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 fw-bold text-center text-uppercase p-3 bg-secondary text-white border border-white">`+e.name.first+" "+e.name.last+`</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 fw-bold text-center text-uppercase p-3 bg-warning border border-white">`+e.gender+`</div>
+                            <div class="col-6 fw-bold text-center text-uppercase p-3 bg-success text-white border border-white">`+e.location.country+`</div>
+                        </div>
+                    </div>`
+                }
+            )
+            }
+        )
+
+
+
+
+    }
+
+</script>
+
+
+</html>
+

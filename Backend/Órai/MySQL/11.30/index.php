@@ -87,7 +87,6 @@ function router()
             $feladatMegoldas = betoltes();
             break;
         case 2:
-        default:
             $cim = "2.feladat";
             $leiras = "Sorolja fel lekérdezés segítségével ábécérendben azokat a városokat, amelyekből közvetlen
 járattal lehet Budapestre utazni!";
@@ -175,11 +174,18 @@ function feladat2()
 
     $sql = 'SELECT honnan FROM utvonal WHERE hova ="Budapest" ORDER BY 1';
 
+    $content .= '<div class="row">';
+
+    $content .= '<div class="col-3"></div>';
+
+    $content .= '<div class="col-6">';
+    
+
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) 
     {
-        $content .= "<table class='table table-striped'>";
+        $content .= "<table class='table table-striped col-6'>";
         $content .= "<thead>";
         $content .= "<tr><th>Indulás helye</th></tr>";
         $content .= "</thead>";
@@ -194,6 +200,9 @@ function feladat2()
             }
         }
 
+        $content .= "</tbody>";
+        $content .= "</table></div></div>";
+
         return $content;
     } 
     else 
@@ -202,13 +211,135 @@ function feladat2()
         return $content;
     }
 
+    $conn->close();
 }
 
+function feladat3old()
+{
+    global $config;
+
+
+    $conn = new mysqli($config["server"],$config["username"],$config["password"],$config["dbName"]);
+
+    //eltér: sql
+    $sql = "SELECT DISTINCT hova 
+                FROM utvonal 
+                    JOIN kapcsolo 
+                        ON utvonal.id = kapcsolo.utvonalid
+                    JOIN jarat
+                        ON kapcsolo.jaratid = jarat.id 
+                WHERE honnan = 'Pozsony' AND foglalt < utasmax;";
+
+    $result = $conn->query($sql);
+
+    $content = '<div class="row">';
+    $content .= '<div class="col-3"></div>';
+    $content .= '<div class="col-6">';
+
+    if ($result->num_rows > 0) 
+    {
+        $content .= "<table class='table table-striped col-6'>";
+        $content .= "<thead>";
+        //eltér: th
+        $content .= "<tr><th>Járatok amin van szabad hely</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+        while($row = $result->fetch_row()) 
+        {
+            
+            foreach($row as $data)
+            {
+                $content .= "<tr>";
+                //eltérhet: adatok száma
+                $content .= "<td>$data</td>";
+                $content .= "</tr>";
+            }
+        }
+
+        $content .= "</tbody>";
+        $content .= "</table></div></div>";
+
+        return $content;
+    } 
+    else 
+    {
+        $content .= "0 results";
+        return $content;
+    }
+    
+    $conn->close();
+
+}
 function feladat3()
 {
+    $sql = "SELECT DISTINCT hova 
+                FROM utvonal 
+                    JOIN kapcsolo 
+                        ON utvonal.id = kapcsolo.utvonalid
+                    JOIN jarat
+                        ON kapcsolo.jaratid = jarat.id 
+                WHERE honnan = 'Pozsony' AND foglalt < utasmax;";
+    
+    $fejlecek = ["Járatok amin van szabad hely"];
+
+    return tablaKeszit(lekerdez($sql),$fejlecek);
 
 }
 
+function lekerdez($sql)
+{
+    global $config;
+
+
+    $conn = new mysqli($config["server"],$config["username"],$config["password"],$config["dbName"]);
+
+    $result = $conn->query($sql);
+
+    $conn->close();
+
+    return $result;
+}
+
+function tablaKeszit($result,$fejlecek)
+{
+    $content = '<div class="row">';
+    $content .= '<div class="col-3"></div>';
+    $content .= '<div class="col-6">';
+
+    if ($result->num_rows > 0) 
+    {
+        $content .= "<table class='table table-striped col-6'>";
+        $content .= "<thead>";
+        $content .= "<tr>";
+        foreach($fejlecek as $fejlec)
+        {
+            $content .= "<th>$fejlec</th>";
+        }
+        $content .= "</tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+        while($row = $result->fetch_row()) 
+        {
+            
+            $content .= "<tr>";
+            foreach($row as $adat)
+            {
+                $content .= "<td>$adat</td>";
+            }
+            $content .= "</tr>";
+        }
+
+        $content .= "</tbody>";
+        $content .= "</table></div></div>";
+
+        return $content;
+    } 
+    else 
+    {
+        $content .= "0 results";
+        return $content;
+    }
+}
 
 function feladat4()
 {
