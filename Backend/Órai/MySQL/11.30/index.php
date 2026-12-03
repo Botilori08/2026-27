@@ -94,22 +94,28 @@ járattal lehet Budapestre utazni!";
             break;
         case 3:
             $cim = "3.feladat";
-            $leiras = "";
+            $leiras = "Készítsen lekérdezést, amely megadja azokat a városokat, ahova Pozsonyból indulva
+valamelyik járaton még van szabad hely! A városok neve csak egyszer jelenjen meg a
+listában!";
             $feladatMegoldas = feladat3();
             break;
         case 4:
             $cim = "4.feladat";
-            $leiras = "";
+            $leiras = "Készítsen lekérdezést, amely megadja azt a várost és indulási időpontot, ahova és amikor a
+legkorábban indul járat Budapestről!";
             $feladatMegoldas = feladat4();
             break;
         case 5:
             $cim = "5.feladat";
-            $leiras = "";
+            $leiras = "Sorolja fel a Bécsből Londonba közlekedő járatokat! Lekérdezéssel adja meg a járatok
+azonosítóját, az indulási időt és a szabad helyek számát! A listát a szabad helyek száma
+szerint növekvően jelenítse meg!";
             $feladatMegoldas = feladat5();
             break;
         case 6:
             $cim = "6.feladat";
-            $leiras = "";
+            $leiras = "Készítsen lekérdezést, amely meghatározza, hogy Dubrovnikból a legrövidebb utazási
+idővel hova lehet repülni a légitársaság járataival! A célállomás nevét jelenítse meg! ";
             $feladatMegoldas = feladat6();
             break;
         case 7:
@@ -270,21 +276,75 @@ function feladat3old()
     $conn->close();
 
 }
+
+
 function feladat3()
 {
-    $sql = "SELECT DISTINCT hova 
+    $sql = "SELECT DISTINCT hova AS 'Induló járat'
                 FROM utvonal 
                     JOIN kapcsolo 
                         ON utvonal.id = kapcsolo.utvonalid
                     JOIN jarat
                         ON kapcsolo.jaratid = jarat.id 
                 WHERE honnan = 'Pozsony' AND foglalt < utasmax;";
-    
-    $fejlecek = ["Járatok amin van szabad hely"];
 
-    return tablaKeszit(lekerdez($sql),$fejlecek);
+
+    return tablaKeszit(lekerdez($sql));
 
 }
+
+function feladat4()
+{
+    $sql = "SELECT hova, indul 
+                FROM utvonal 
+                    JOIN kapcsolo 
+                        ON utvonal.id = kapcsolo.utvonalid 
+                    JOIN jarat 
+                        ON kapcsolo.jaratid = jarat.id 
+                WHERE honnan = 'Budapest'
+                ORDER BY 2 
+                LIMIT 1";
+
+    return tablaKeszit(lekerdez($sql));
+}
+
+function feladat5()
+{
+    $sql = "SELECT jarat.id, jarat.indul, utasmax-foglalt AS 'szabad helyek száma'
+                FROM jarat
+					JOIN kapcsolo
+						ON jarat.id = kapcsolo.jaratid
+					JOIN utvonal
+						ON kapcsolo.utvonalid = utvonal.id
+				WHERE honnan = 'Bécs' AND hova = 'London'
+				ORDER BY 3";
+
+	return tablaKeszit(lekerdez($sql));
+}
+
+
+function feladat6()
+{
+	$sql = "SELECT hova
+				FROM utvonal
+					JOIN kapcsolo
+						ON utvonal.id = kapcsolo.utvonalid
+					JOIN jarat
+						ON kapcsolo.jaratid = jarat.id
+				WHERE honnan = 'Dubrovnik'
+				ORDER BY TIMEDIFF(jarat.erkezik,jarat.indul) LIMIT 1";
+
+	return tablaKeszit(lekerdez($sql));
+
+}
+
+function feladat7()
+{
+	$sql = "";
+}
+
+
+
 
 function lekerdez($sql)
 {
@@ -300,8 +360,11 @@ function lekerdez($sql)
     return $result;
 }
 
-function tablaKeszit($result,$fejlecek)
+function tablaKeszit($result)
 {
+
+    $finfo = $result->fetch_fields();
+
     $content = '<div class="row">';
     $content .= '<div class="col-3"></div>';
     $content .= '<div class="col-6">';
@@ -311,9 +374,9 @@ function tablaKeszit($result,$fejlecek)
         $content .= "<table class='table table-striped col-6'>";
         $content .= "<thead>";
         $content .= "<tr>";
-        foreach($fejlecek as $fejlec)
+        foreach($finfo as $fejlec)
         {
-            $content .= "<th>$fejlec</th>";
+            $content .= "<th>".$fejlec->name."</th>";
         }
         $content .= "</tr>";
         $content .= "</thead>";
@@ -339,26 +402,6 @@ function tablaKeszit($result,$fejlecek)
         $content .= "0 results";
         return $content;
     }
-}
-
-function feladat4()
-{
-
-}
-
-function feladat5()
-{
-
-}
-
-function feladat6()
-{
-
-}
-
-function feladat7()
-{
-
 }
 
 function feladat8()
