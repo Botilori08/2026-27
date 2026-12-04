@@ -120,7 +120,9 @@ idővel hova lehet repülni a légitársaság járataival! A célállomás nevé
             break;
         case 7:
             $cim = "7.feladat";
-            $leiras = "";
+            $leiras = "Adja meg lekérdezés segítségével azokat a városokat, amelyekből induló gépekre összesen
+2000-nél több utas számára van foglalás a légitársaságnál! A város nevét és az utasok
+számát jelenítse meg! ";
             $feladatMegoldas = feladat7();
             break;
         case 8:
@@ -340,7 +342,15 @@ function feladat6()
 
 function feladat7()
 {
-	$sql = "";
+	$sql = "SELECT utvonal.honnan, SUM(foglalt) 
+                FROM utvonal
+                    JOIN kapcsolo 
+                        ON utvonal.id = kapcsolo.utvonalid
+                    JOIN jarat
+                        ON kapcsolo.jaratid = jarat.id
+                GROUP BY 1 HAVING SUM(foglalt) > 2000";
+
+    return tablaKeszit(lekerdez($sql));
 }
 
 
