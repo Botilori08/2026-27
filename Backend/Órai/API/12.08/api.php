@@ -10,7 +10,11 @@ POST: több elem
 PUT: egy elem
 */
 
+include_once('config.php');
+include_once($config['include'] . "db.php");
 include_once("urlParts.php");
+
+
 
 $parts = urlParts();
 var_dump($parts);
@@ -25,15 +29,23 @@ elseif($SERVER['REQUEST_METHOD'] === "POST")
 {
 	echo "post";
 }*/
+$conn = csatlakozasDb();
 
 switch($_SERVER['REQUEST_METHOD'])
 {
 	case "GET":
 	default:
 		echo "GET";
-		switch($parts[0])
+		switch($parts[0] ?? "")
 		{
 			case "users":
+				$sql = "SELECT id,username,name FROM users";
+				$eredmeny = $conn->query($sql);
+				while($sor = $eredmeny->fetch_assoc())
+				{
+					var_dump($sor);
+				}
+
 				echo " users";
 				break;
 			case "cars":
