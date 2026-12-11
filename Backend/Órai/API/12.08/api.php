@@ -17,7 +17,7 @@ include_once("urlParts.php");
 
 
 $parts = urlParts();
-var_dump($parts);
+//var_dump($parts);
 
 
 
@@ -35,7 +35,6 @@ switch($_SERVER['REQUEST_METHOD'])
 {
 	case "GET":
 	default:
-		echo "GET";
 		switch($parts[0] ?? "")
 		{
 			case "users":
@@ -43,10 +42,28 @@ switch($_SERVER['REQUEST_METHOD'])
 				$eredmeny = $conn->query($sql);
 				while($sor = $eredmeny->fetch_assoc())
 				{
-					var_dump($sor);
+					$sorok[] = $sor;
+				}
+				$json['data'] = $sorok;
+				$json['status'] = [];
+				if($conn->error === "")
+				{
+					$json['status']['error'] = 'success';
+					$json['status']['code'] = '200';
+				}
+				else
+				{
+					$json['status']['error'] = $conn->error;
+					$json['status']['code'] = '400';
 				}
 
-				echo " users";
+				$jsonText = json_encode($json,JSON_PRETTY_PRINT);
+
+				header('Content-Type: application/json; charset=utf-8');
+				echo $jsonText;
+
+
+
 				break;
 			case "cars":
 				echo " cars";
