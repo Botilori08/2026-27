@@ -38,31 +38,65 @@ switch($_SERVER['REQUEST_METHOD'])
 		switch($parts[0] ?? "")
 		{
 			case "users":
-				$sql = "SELECT id,username,name FROM users";
-				$eredmeny = $conn->query($sql);
-				while($sor = $eredmeny->fetch_assoc())
+				if(!isset($parts[1]))
 				{
-					$sorok[] = $sor;
-				}
-				$json['data'] = $sorok;
-				$json['status'] = [];
-				if($conn->error === "")
-				{
-					$json['status']['error'] = 'success';
-					$json['status']['code'] = '200';
+					$sql = "SELECT id,username,name FROM users";
+					$eredmeny = $conn->query($sql);
+					while($sor = $eredmeny->fetch_assoc())
+					{
+						$sorok[] = $sor;
+					}
+					$json['data'] = $sorok;
+					$json['status'] = [];
+					if($conn->error === "")
+					{
+						$json['status']['error'] = 'success';
+						$json['status']['code'] = '200';
+						http_response_code(200);
+					}
+					else
+					{
+						$json['status']['error'] = $conn->error;
+						$json['status']['code'] = '400';
+						http_response_code(400);
+					}
+
+					$jsonText = json_encode($json,JSON_PRETTY_PRINT);
+
+					header('Content-Type: application/json; charset=utf-8');
+					echo $jsonText;
+
+
+
 				}
 				else
 				{
-					$json['status']['error'] = $conn->error;
-					$json['status']['code'] = '400';
+					$sql = "SELECT id,username,name FROM users WHERE id = $parts[1]";
+					$eredmeny = $conn->query($sql);
+					while($sor = $eredmeny->fetch_assoc())
+					{
+						$sorok[] = $sor;
+					}
+					$json['data'] = $sorok;
+					$json['status'] = [];
+					if($conn->error === "")
+					{
+						$json['status']['error'] = 'success';
+						$json['status']['code'] = '200';
+						http_response_code(200);
+					}
+					else
+					{
+						$json['status']['error'] = $conn->error;
+						$json['status']['code'] = '400';
+						http_response_code(400);
+					}
+
+					$jsonText = json_encode($json,JSON_PRETTY_PRINT);
+
+					header('Content-Type: application/json; charset=utf-8');
+					echo $jsonText;
 				}
-
-				$jsonText = json_encode($json,JSON_PRETTY_PRINT);
-
-				header('Content-Type: application/json; charset=utf-8');
-				echo $jsonText;
-
-
 
 				break;
 			case "cars":
