@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<style>
+		.checked{color: rgb(255, 204, 0);}
+		.pointer {cursor: pointer;}
+		#csillag{font-size: 20px;}
+
+	</style>
+</head>
+    <div class="container-fluid p-2">
+        <header class="row">
+            <div class="col-6 ps-5"><h2>Olvasóterem</h2></div>
+			<div class="col-6 ps-5"><button class="btn btn-outline-secondary">Sötét/ világos</button></div>
+        </header>
+		<hr>
+        <main class="row m-3">
+			<nav class="col-12">
+  				<div class="nav nav-tabs" id="nav-tab" role="tablist">
+    				<button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Versek</button>
+    				<button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Költők</button>
+    				<button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Kedvencek <span class="bg-secondary text-white p-1 rounded">0</span></button>
+  				</div>
+			</nav>
+			<div class="tab-content container" id="nav-tabContent">
+  				<div class="tab-pane fade show active row p-4" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+					<div class="col-12 p-4 mb-4 bg-danger-subtle rounded">Hiba: Failed to fetch</div>
+					<div class="col-12">
+						<div class="row">
+							<div class="col-6">
+								<div class="row">
+									<div class="col-6">
+										<div class="row">Költő</div>
+										<div class="row">
+											<select name="" id="" class="form-control form-select">
+												<option value="">Mind</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-5">
+										<div class="row">Sor/oldal</div>
+										<div class="row"><select name="" id="" class="form-control form-select">
+											<option value="">10</option>
+										</select></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row mt-4">
+							<table class="table table">
+								<thead>
+									<tr>
+										<th><button class="btn btn-link">Cím</button></th>
+										<th><button class="btn btn-link">Költő</button></th>
+										<th>Versszak</th>
+										<th>Kedvenc</th>
+									</tr>
+									<tr>
+										<td><button class="btn btn-link">Kocsi-út az éjszakában</button></td>
+										<td>Ady Endre</td>
+										<td>11</td>
+										<td><span class="pointer fa fa-star" id="csillag"></span></td>
+									</tr>
+								</thead>
+							</table>
+						</div>
+					</div>
+				</div>
+  				<div class="tab-pane fade row" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-6">
+
+							</div>
+							<div class="col-6">
+
+							</div>
+						</div>
+					</div>
+				</div>
+  				<div class="tab-pane fade row" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"></div>
+			</div>
+		</main>
+    </div>
+</body>
+
+<script>
+
+
+let csillag = document.getElementById("csillag");
+
+csillag.addEventListener("click",function()
+{
+	csilagCheck(this)
+})
+
+function csilagCheck(obj)
+{
+	console.log(obj.classList);
+	if(obj.classList.contains("checked"))
+	{
+		obj.classList.remove("checked")
+	}
+	else
+	{
+		obj.classList.add("checked")
+	}
+}
+
+</script>
+</html>
