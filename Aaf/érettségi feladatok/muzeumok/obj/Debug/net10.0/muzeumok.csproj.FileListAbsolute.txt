@@ -1,0 +1,16 @@
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\bin\Debug\net10.0\muzeumok.exe
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\bin\Debug\net10.0\muzeumok.deps.json
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\bin\Debug\net10.0\muzeumok.runtimeconfig.json
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\bin\Debug\net10.0\muzeumok.dll
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\bin\Debug\net10.0\muzeumok.pdb
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.GeneratedMSBuildEditorConfig.editorconfig
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.AssemblyInfoInputs.cache
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.AssemblyInfo.cs
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.csproj.CoreCompileInputs.cache
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.sourcelink.json
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.dll
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\refint\muzeumok.dll
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.pdb
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.genruntimeconfig.cache
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\ref\muzeumok.dll
+C:\xampp\htdocs\2026-27\Aaf\érettségi feladatok\muzeumok\obj\Debug\net10.0\muzeumok.csproj.Up2Date

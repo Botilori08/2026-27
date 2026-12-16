@@ -1,0 +1,24 @@
+body {
+    background-color: #def;
+    margin: 3em;
+    font-family: "Podovka";
+    font-size: 12pt;
+}
+
+.struktogram {
+    border-collapse: collapse;
+    margin: auto;
+}
+
+td.ciklus {
+    border-bottom: none;
+    text-align: center;
+}
+
+pre {
+    font-family: "Open Sans";
+    font-size: 12pt;
+    padding: 0.5em;
+}
+
+

@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\xampp\\htdocs\\2026-27\\Aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1069780A-15EA-48AB-B727-22900F8A1E75}|muzeumok.csproj|c:\\xampp\\htdocs\\2026-27\\aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1069780A-15EA-48AB-B727-22900F8A1E75}|muzeumok.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1069780A-15EA-48AB-B727-22900F8A1E75}|muzeumok.csproj|c:\\xampp\\htdocs\\2026-27\\aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\adat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1069780A-15EA-48AB-B727-22900F8A1E75}|muzeumok.csproj|solutionrelative:adat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Adat.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\2026-27\\Aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\Adat.cs",
+              "RelativeDocumentMoniker": "Adat.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\2026-27\\Aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\Adat.cs",
+              "RelativeToolTip": "Adat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T11:22:21.498Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\2026-27\\Aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\2026-27\\Aaf\\\u00E9retts\u00E9gi feladatok\\muzeumok\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T11:20:51.354Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
