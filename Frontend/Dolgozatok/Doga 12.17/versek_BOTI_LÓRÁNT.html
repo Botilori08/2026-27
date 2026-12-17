@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</head>
+<body onload="betolt()">
+    <div class="container-fluid p-2">
+        <header class="row text-white bg-dark p-3"><h3>Magyar költők</h3></header>
+        <main class="row p-5" id="foOldal">
+        </main>
+    </div>
+
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="col-6" id="modalKoltoNeve">
+
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row p-2 text-secondary" id="szuletesiAdatok">
+            <p>xxxx.xx.xx - xxxx.xx.xx</p>
+        </div>
+        <div class="row p-2">
+            <div class="col-12" id="leiras">
+
+            </div>
+        </div>
+        <div class="row">
+    <div class="accordion" id="versek">
+  
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Accordion Item #2
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Accordion Item #3
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            
+
+</body>
+<script>
+
+    let versIdk = [];
+    
+
+    function betolt()
+    {
+        fetch("http://172.16.0.54/versapi/public/api/koltok")
+        .then(x => x.json())
+        .then(y =>
+            {
+                console.log(y)
+
+                let foOldal = document.getElementById("foOldal");
+
+                foOldal.innerHTML = "";
+
+                y.forEach(e => 
+                {
+                    foOldal.innerHTML += `<div class="card col-4 p-0">
+                    <img src="${e.kep}" class="card-img-top" alt="">
+                <div class="card-body">
+                <h5 class="card-title">${e.nev}</h5>
+                <span class="col-2">${e.szuletett.substr(0,4) + "-"+e.elhunyt.substr(0,4)} &#183; ${e.versek_szama} vers</span>
+                <div class="row mt-2">
+                    <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#staticBackdrop" onclick="megnyit(${e.id})">Megnyitás</button>
+                </div>
+                
+                </div>
+                </div>`
+                });
+
+                
+
+
+
+
+            }
+        )
+    }
+
+    function megnyit(id)
+    {
+        fetch("http://172.16.0.54/versapi/public/api/koltok/"+id)
+        .then(x => x.json())
+        .then(y =>
+            {
+                console.log(y)
+
+                let modalKoltoNeve = document.getElementById("modalKoltoNeve");
+                console.log(modalKoltoNeve)
+                modalKoltoNeve.innerHTML = "";
+                modalKoltoNeve.innerHTML += `<h1 class="modal-title fs-5" id="staticBackdropLabel" >${y.nev}</h1>`;
+
+                let szuletesiAdatok = document.getElementById("szuletesiAdatok");
+                szuletesiAdatok.innerHTML = "";
+                szuletesiAdatok.innerHTML = `${y.szuletesi_hely}, ${y.szuletett} – ${y.halalozasi_hely}, ${y.elhunyt}`;
+
+                let leiras = document.getElementById("leiras");
+                leiras.innerHTML = "";
+                leiras.innerHTML = `<p>${y.eletrajz}</p>`;
+
+
+
+            }
+        )
+        .then( fetch(`http://172.16.0.54/versapi/public/api/koltok/${id}/versek`)
+                .then(x => x.json())
+                .then(y => 
+                    {
+                        console.log(y)
+
+                        let versek = document.getElementById("versek");
+                        versek.innerHTML = "";
+
+
+                        let content = "";
+                        
+                        y.forEach(e =>
+                        {
+                            content += `<div class="accordion-item" id="cim">
+                            <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${id}" aria-expanded="true" aria-controls="collapse${id}">
+                            ${e.cim}
+                            </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                            <div class="accordion-body" id="vers${e.id}">
+									
+                            </div>
+                            </div>
+                        </div>`;
+                        
+							versVisszaad(e.id)
+                        }
+
+                        )
+
+						
+                        
+                        versek.innerHTML += content;
+                        
+
+
+                    }
+                ))
+    }
+
+	let content = "";
+
+    function versVisszaad(id)
+    {
+        fetch(`http://172.16.0.54/versapi/public/api/versek/${id}`)
+            .then(x => x.json())
+            .then(y => 
+                {
+
+					let versHelye = document.getElementById(`vers${id}`)
+					versHelye.innerHTML = "";
+					content = "";
+					content += `<h2>${y.cim}</h2>`;
+					
+					content += `<br>`;
+
+					y.versszakok.forEach(e =>
+						{
+							content += "<p>";
+							e.sorok.forEach(x =>
+								{
+									content += x+"<br>"
+								}
+							)
+							content += "</p><br>"
+						}
+					)
+
+					console.log(content)
+
+					versHelye.innerHTML += content;
+						
+
+                }
+            )
+		
+    }
+
+</script>
+</html>

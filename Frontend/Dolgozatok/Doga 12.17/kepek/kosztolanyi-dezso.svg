@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="monogram">
+<rect width="400" height="400" fill="#35507a"/>
+<circle cx="200" cy="200" r="150" fill="none" stroke="#f4ecd8" stroke-width="3" opacity=".6"/>
+<circle cx="200" cy="200" r="138" fill="none" stroke="#f4ecd8" stroke-width="1" opacity=".4"/>
+<text x="200" y="200" dy=".35em" text-anchor="middle" font-family="Georgia, serif" font-size="110" fill="#f4ecd8">KD</text>
+</svg>
